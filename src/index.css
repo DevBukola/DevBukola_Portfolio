@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fffdf4;
+  --fg: #1b2a6b;
+  --muted: #5d6585;
+  --card: #ffffff;
+  --line: #d0e6fd;
+  --tint: #e9fbff;
+  --deep: #1b2a6b;
+}
+.dark {
+  --bg: #162660;
+  --fg: #eef1ff;
+  --muted: #a3acd0;
+  --card: #131a45;
+  --line: #28316b;
+  --tint: #101846;
+  --deep: #070a22;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-deep: var(--deep);
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
+
+.grid-bg {
+  background-color: var(--tint);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
